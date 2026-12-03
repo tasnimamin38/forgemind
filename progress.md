@@ -35,9 +35,10 @@ Branch: feat/cloud-only-foundation
 - The ForgeMind notebook currently shows None selected; GPU T4 x2 and TPU v5e-8 are disabled. No accelerator is allocated.
 - The unverified account status is a likely blocker, but the UI does not explicitly state that it is the sole cause. The owner must complete phone verification in Kaggle's own UI; do not handle phone numbers or verification codes.
 - No Kaggle connector tool is exposed in the current connected tool set; Chrome Remote Debugging is being used.
-- Google Colab free T4 was selected and previously showed a connected runtime in the notebook UI; after the network interruption, the resumed notebook now shows T4 selected but the toolbar offers Connect, so an active runtime is not currently confirmed.
-- The CUDA/PyTorch smoke test did not execute successfully; no GPU profile or training throughput has been measured.
-- Continue with the existing Colab notebook and re-establish a free runtime only; never request paid Colab resources.
+- After resuming the existing Colab notebook through the owner's Chrome, the UI explicitly showed an active Python 3 Google Compute Engine GPU backend with T4 selected, 12.67 GB system RAM and 15.0 GB GPU RAM.
+- Colab also reports zero compute units and warns that free offered resources are not guaranteed; this session is treated as free capacity only, with no upgrade or paid allocation selected.
+- The CUDA/PyTorch smoke test still has not executed; no GPU profile or training throughput has been measured.
+- The notebook cell created during the interrupted diagnostic attempt was malformed and was removed/replaced in the UI; do not run training until a clean diagnostic cell is confirmed and CUDA/PyTorch pass.
 
 ## Still in progress / not complete
 
