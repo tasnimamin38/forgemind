@@ -1,0 +1,94 @@
+[
+  {
+    "document_id": "fixture-en-train",
+    "dataset_id": "forgemind-synthetic-en",
+    "source_name": "ForgeMind synthetic fixture",
+    "source_uri": "fixture://forgemind/en",
+    "license_id": "CC0-1.0",
+    "license_evidence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Synthetic fixture text generated for ForgeMind tests",
+    "languages": [
+      "en"
+    ],
+    "domains": [
+      "general"
+    ],
+    "collection_method": "synthetic_fixture",
+    "collection_date": "2026-12-03",
+    "checksum": "sha256:fixture-en-train",
+    "preprocessing_version": "0.1.0",
+    "split": "train",
+    "privacy_review": "passed",
+    "safety_review": "passed",
+    "text": "A small synthetic English sentence for pipeline verification."
+  },
+  {
+    "document_id": "fixture-bn-validation",
+    "dataset_id": "forgemind-synthetic-bn",
+    "source_name": "ForgeMind synthetic fixture",
+    "source_uri": "fixture://forgemind/bn",
+    "license_id": "CC0-1.0",
+    "license_evidence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Synthetic fixture text generated for ForgeMind tests",
+    "languages": [
+      "bn"
+    ],
+    "domains": [
+      "general"
+    ],
+    "collection_method": "synthetic_fixture",
+    "collection_date": "2026-12-03",
+    "checksum": "sha256:fixture-bn-validation",
+    "preprocessing_version": "0.1.0",
+    "split": "validation",
+    "privacy_review": "passed",
+    "safety_review": "passed",
+    "text": "এটি ForgeMind পাইপলাইন পরীক্ষার জন্য একটি কৃত্রিম বাংলা বাক্য।"
+  },
+  {
+    "document_id": "fixture-en-test",
+    "dataset_id": "forgemind-synthetic-en",
+    "source_name": "ForgeMind synthetic fixture",
+    "source_uri": "fixture://forgemind/en",
+    "license_id": "CC0-1.0",
+    "license_evidence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Synthetic fixture text generated for ForgeMind tests",
+    "languages": [
+      "en"
+    ],
+    "domains": [
+      "general"
+    ],
+    "collection_method": "synthetic_fixture",
+    "collection_date": "2026-12-03",
+    "checksum": "sha256:fixture-en-test",
+    "preprocessing_version": "0.1.0",
+    "split": "test",
+    "privacy_review": "passed",
+    "safety_review": "passed",
+    "text": "This held-out synthetic English sample is never used for training."
+  },
+  {
+    "document_id": "fixture-bn-quarantined",
+    "dataset_id": "forgemind-synthetic-bn",
+    "source_name": "ForgeMind synthetic fixture",
+    "source_uri": "fixture://forgemind/bn",
+    "license_id": "CC0-1.0",
+    "license_evidence": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Synthetic fixture text generated for ForgeMind tests",
+    "languages": [
+      "bn"
+    ],
+    "domains": [
+      "general"
+    ],
+    "collection_method": "synthetic_fixture",
+    "collection_date": "2026-12-03",
+    "checksum": "sha256:fixture-bn-quarantined",
+    "preprocessing_version": "0.1.0",
+    "split": "auto",
+    "privacy_review": "pending",
+    "safety_review": "passed",
+    "text": "This synthetic sample remains quarantined pending review."
+  }
+]
