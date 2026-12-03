@@ -31,3 +31,5 @@ jobs:
           python -m pip install --disable-pip-version-check -e . --no-deps
       - name: Run unit tests
         run: python -m pytest tests/unit -q
+      - name: Validate committed CPU smoke configuration
+        run: python -c "from forgemind.config import load_config; print(load_config('configs/training/cpu-smoke.yaml'))"
