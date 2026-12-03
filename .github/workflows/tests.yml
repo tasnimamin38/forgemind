@@ -1,0 +1,30 @@
+name: Cloud-only foundation tests
+
+on:
+  push:
+    branches:
+      - "feat/**"
+      - "plan/**"
+  pull_request:
+    branches:
+      - main
+      - "docs/**"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test runner
+        run: python -m pip install --disable-pip-version-check pytest
+      - name: Run unit tests
+        run: python -m pytest tests/unit -q
