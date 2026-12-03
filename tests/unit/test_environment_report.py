@@ -52,8 +52,10 @@ def test_optional_hardware_fields_are_explicit_when_unavailable(monkeypatch):
         "_probe_optional_hardware",
         lambda: {
             "cpu_logical_count": None,
+            "cpu_physical_count": None,
             "ram_total_bytes": None,
             "ram_available_bytes": None,
+            "disk_free_bytes": None,
             "accelerator": None,
             "frameworks": {},
         },
@@ -64,6 +66,8 @@ def test_optional_hardware_fields_are_explicit_when_unavailable(monkeypatch):
     )
 
     assert report["hardware"]["cpu_logical_count"] == "unavailable"
+    assert report["hardware"]["cpu_physical_count"] == "unavailable"
     assert report["hardware"]["ram_total_bytes"] == "unavailable"
+    assert report["hardware"]["disk_free_bytes"] == "unavailable"
     assert report["hardware"]["accelerator"] == "unavailable"
     assert report["frameworks"] == {}
