@@ -89,3 +89,32 @@ def test_report_includes_language_counts_before_and_after_filtering(tmp_path: Pa
 
     assert corpus.report["language_counts"]["before_filtering"]["bn"] == 2
     assert corpus.report["language_counts"]["after_filtering"]["bn"] == 1
+
+
+def test_pipeline_cli_emits_machine_readable_governance_report():
+    import json
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[2]
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "forgemind.data.pipeline",
+            "--config",
+            "configs/training/cpu-smoke.yaml",
+        ],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+    assert result.returncode == 0, result.stderr
+    report = json.loads(result.stdout)
+    assert report["accepted"]["count"] == 3
+    assert report["quarantined"]["count"] == 1
+    assert report["split_counts"]["train"] == 1
+    assert report["split_counts"]["validation"] == 1
+    assert report["split_counts"]["test"] == 1
