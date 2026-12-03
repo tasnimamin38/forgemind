@@ -1,0 +1,8 @@
+manifest_path: configs/data/fixture-manifest.json
+language_priorities: [en, bn]
+split_seed: 7
+max_sequence_length: 16
+preprocessing_version: "0.1.0"
+splits:
+  train: train
+  validation: validation
