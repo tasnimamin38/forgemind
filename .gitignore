@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ForgeMind generated datasets, experiment outputs, and model artifacts
+/artifacts/
+/checkpoints/
+/runs/
+/datasets/
+/data/cache/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
