@@ -1,49 +1,56 @@
 # ForgeMind Core v0.1 — execution progress
 
-Branch: `feat/cloud-only-foundation`
+Branch: feat/cloud-only-foundation
+Current verified branch head at last check: b30ba7c1b7553cfa5195011ba90617ea6cd15e86 (subsequent documentation commits are being added).
 
 ## Completed implementation work
 
 - Cloud-only runtime environment report utility with Colab/Kaggle detection.
 - Privacy-safe report fields; no environment values, user paths, or secrets serialized.
-- Python package foundation under `src/forgemind`.
+- Python package foundation under src/forgemind.
 - Initial ForgeMind Native dense decoder-only Transformer in PyTorch.
-- Provisional initial preset: 11,069,696 parameters, within the approved 8–15M target.
-- Strict typed YAML configuration loader with explicit schema version and unknown-key rejection.
+- Provisional Native preset: exactly 11,069,696 parameters (11.07M), within the approved 8–15M target.
+- Strict typed YAML configuration loader with schema version and unknown-key rejection.
 - Model, tokenizer, training, and data configuration dataclasses.
 - CPU smoke configuration and provisional Native-small architecture configuration.
-- Configuration validation covers dimensions, attention divisibility, vocabulary agreement, optimizer/schedule identifiers, CPU precision restrictions, and required train/validation splits.
-- PyYAML is an explicit runtime dependency; PyTorch remains an optional training dependency.
-- CPU CI installs CPU PyTorch and test dependencies; no model weights or datasets are downloaded.
-- Architecture note: `docs/architecture/native-model-v0.1.md`.
+- Dataset provenance manifest parser with a fail-closed license allowlist (CC0-1.0 and CC-BY-4.0).
+- Deterministic fixture-first corpus pipeline with train/validation/test splitting, duplicate rejection, quarantine reporting, language counts, checksum and machine-readable CLI.
+- Dataset source research and acquisition policy: docs/data/corpus-plan-v0.1.md.
+- Binding Free-Only compute policy and clearly labelled training-time planning estimates: docs/compute/free-only-training-plan-v0.1.md.
+- CPU CI installs CPU PyTorch and test dependencies; no production data or model weights are downloaded.
 
 ## Verification
 
-- Latest verified unit CI: run [47083388345](https://github.com/tasnimamin38/forgemind/actions/runs/47083388345), commit `29f6b2f`, **28 tests passed** on GitHub Actions CPU.
-- The configuration tests were first added and observed failing because `forgemind.config` did not exist; after implementation the same suite passed.
-- Earlier Native model suite: run `47081505713` passed 12 tests; expanded model suite and cloud foundation checks also passed in subsequent runs.
-- The first config-test CI attempt exposed a missing PyYAML dependency in the CI environment; the workflow was corrected to install it before the expected missing-module red test was observed.
+- Latest verified CI for commit b30ba7c1b7553cfa5195011ba90617ea6cd15e86: [run 47084007723](https://github.com/tasnimamin38/forgemind/actions/runs/47084007723), conclusion success.
+- The job log confirms **32 unit tests passed** and the committed CPU smoke configuration loaded successfully.
+- This is CPU test evidence only; it is not a real-corpus training run or GPU benchmark.
+
+## Current runtime status
+
+- Kaggle was opened through the owner's existing Chrome Remote Debugging connection.
+- The ForgeMind Kaggle notebook currently shows None as selected; GPU T4 x2 and TPU v5e-8 are disabled in the Settings menu.
+- No accelerator has been allocated and no training has started. The cause of the disabled GPU options is not verified.
+- No Kaggle connector tool is exposed in the current connected tool set; the browser route is being used instead.
+- Google Colab remains a possible free fallback, but free GPU access is dynamic and not guaranteed.
 
 ## Still in progress / not complete
 
-- Task 1: actual cloud GPU hardware profile is pending.
-- Task 2: typed configuration foundation is implemented; package clean-install and dependency-lock/reproducibility checks remain.
-- Task 3: dataset manifest, provenance governance, and deterministic fixture pipeline are not implemented.
-- Task 4: tokenizer algorithm decision and tokenizer implementation are not complete; do not choose an algorithm before multilingual corpus evidence.
-- Task 5: Native Transformer implementation exists; attention-mask/padding-loss contract and resource smoke checks remain.
-- Task 6: training objective, trainer, validation loop, optimizer/scheduler lifecycle, checkpoint/resume remain unimplemented.
-- Task 7: inference is not implemented.
-- Task 8: multilingual evaluation/reporting is not implemented.
-- Task 9: Hybrid adapter protocol is not implemented.
+- Actual cloud GPU hardware profile and measured tokens/second.
+- Package clean-install and dependency-lock/reproducibility checks.
+- Corpus acquisition adapters, source revision pinning, filtering, deduplication and bounded real corpus sample.
+- Tokenizer algorithm decision and tokenizer implementation; wait for English/Bengali corpus evidence.
+- Attention-mask/padding-loss contract and resource smoke checks.
+- Training objective, trainer, validation loop, optimizer/scheduler lifecycle, checkpoint/resume.
+- Inference, multilingual evaluation/reporting, and Hybrid adapter protocol.
 - No production corpus has been approved or prepared.
-- No training run has started; no trained weights exist.
+- No trained weights exist.
 
-## Execution constraints and decisions
+## Binding execution constraints
 
+- Free resources only. No paid GPU, runtime, storage, API, subscription, or trial that can convert into a charge.
+- If free capacity is unavailable or quota is exhausted, stop and wait; never fall back to paid compute.
 - No code, datasets, dependencies, checkpoints, or artifacts are written to the owner's laptop.
-- GitHub is the source of truth for code and documentation.
-- Cloud runtime-local storage may be used ephemerally for execution only.
-- Code-first development proceeds in GitHub and CPU CI while GPU options/costs are assessed separately.
-- Actual accelerator profiling is required before final batch size, context length, precision, or training dimensions are selected.
-- No paid GPU/runtime/storage may be launched until the owner gives final explicit approval for provider, GPU, budget cap, and run duration.
-- The 11.07M preset and tiny CPU smoke configuration are provisional engineering fixtures, not a claim of useful trained-model performance.
+- GitHub is the source of truth; runtime-local storage is ephemeral.
+- Follow provider quotas, queues, idle timeouts and notebook policies; no circumvention.
+- Actual accelerator profiling is required before final batch size, context length, precision or training token budget is fixed.
+- The 11.07M preset and tiny CPU smoke configuration are provisional engineering fixtures, not a claim of trained capability.
