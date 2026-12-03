@@ -146,3 +146,12 @@ def load_config_from_mapping_for_validation():
 
     with tempfile.TemporaryDirectory() as directory:
         return load_config(write_config(Path(directory), VALID_CONFIG))
+
+
+def test_committed_cpu_smoke_configuration_loads():
+    repository_root = Path(__file__).resolve().parents[2]
+    config = load_config(repository_root / "configs/training/cpu-smoke.yaml")
+
+    assert config.model.context_length == 16
+    assert config.training.device == "cpu"
+    assert config.data.splits["train"] == "train"
