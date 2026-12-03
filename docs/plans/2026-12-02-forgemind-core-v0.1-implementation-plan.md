@@ -491,3 +491,21 @@ requiring local laptop execution.
   **in progress** until a real Colab/Kaggle runtime profile is captured and
   reviewed. Do not infer GPU availability from a notebook accelerator selector.
 
+
+
+## Owner-directed code-first execution amendment — 2026-12-03
+
+The owner clarified that implementation must proceed before allocating a training
+runtime. This changes execution order, not the approved architecture or safety
+gates:
+
+- Continue implementing Tasks 2–6 and their CPU-only correctness tests in GitHub
+  while cloud GPU options and cost estimates are researched separately.
+- Task 1's actual accelerator profile remains mandatory before final training
+  dimensions, batch policy, precision, and substantive training settings are
+  selected; it no longer blocks package, model, data, tokenizer, or trainer code.
+- CPU smoke configurations are correctness fixtures only. They are not
+  hardware benchmarks, corpus evidence, or proof of useful model capability.
+- No GPU instance, paid runtime, storage, or other billable resource may be
+  created until the owner gives final explicit approval for the named provider,
+  accelerator, spending cap, and run duration.
