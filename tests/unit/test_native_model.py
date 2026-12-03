@@ -66,7 +66,9 @@ def test_initial_native_preset_is_within_approved_parameter_target():
     model = NativeTransformer(NativeConfig.initial_native())
     count = model.parameter_count()
 
+    assert count == 11_069_696
     assert 8_000_000 <= count <= 15_000_000
+    assert model.parameter_count(trainable_only=True) == count
 
 
 def test_hidden_size_must_be_divisible_by_attention_heads():
@@ -79,4 +81,18 @@ def test_input_longer_than_context_is_rejected():
     token_ids = torch.randint(0, 97, (1, 9))
 
     with pytest.raises(ValueError, match="context_length"):
+        model(token_ids)
+
+
+def test_token_embedding_and_output_projection_are_tied():
+    model = NativeTransformer(tiny_config(tie_embeddings=True))
+
+    assert model.lm_head.weight is model.token_embeddings.weight
+
+
+def test_non_integer_token_ids_are_rejected():
+    model = NativeTransformer(tiny_config())
+    token_ids = torch.randn(1, 4)
+
+    with pytest.raises(TypeError, match="integer"):
         model(token_ids)
