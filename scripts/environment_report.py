@@ -22,8 +22,10 @@ def _runtime_kind(environ: Mapping[str, str]) -> str:
 def _probe_optional_hardware() -> dict[str, Any]:
     result: dict[str, Any] = {
         "cpu_logical_count": os.cpu_count(),
+        "cpu_physical_count": None,
         "ram_total_bytes": None,
         "ram_available_bytes": None,
+        "disk_free_bytes": None,
         "accelerator": None,
         "frameworks": {},
     }
@@ -32,8 +34,11 @@ def _probe_optional_hardware() -> dict[str, Any]:
         import psutil  # type: ignore[import-not-found]
 
         memory = psutil.virtual_memory()
+        disk = psutil.disk_usage(os.path.abspath(os.sep))
+        result["cpu_physical_count"] = psutil.cpu_count(logical=False)
         result["ram_total_bytes"] = int(memory.total)
         result["ram_available_bytes"] = int(memory.available)
+        result["disk_free_bytes"] = int(disk.free)
     except (ImportError, OSError, AttributeError):
         pass
 
