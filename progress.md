@@ -1,12 +1,10 @@
 # ForgeMind Core v0.1 — execution progress
 
 Branch: feat/cloud-only-foundation
-Current verified branch head at last check: b30ba7c1b7553cfa5195011ba90617ea6cd15e86 (subsequent documentation commits are being added).
 
 ## Completed implementation work
 
-- Cloud-only runtime environment report utility with Colab/Kaggle detection.
-- Privacy-safe report fields; no environment values, user paths, or secrets serialized.
+- Cloud-only runtime environment report utility with Colab/Kaggle detection and privacy-safe output.
 - Python package foundation under src/forgemind.
 - Initial ForgeMind Native dense decoder-only Transformer in PyTorch.
 - Provisional Native preset: exactly 11,069,696 parameters (11.07M), within the approved 8–15M target.
@@ -21,16 +19,18 @@ Current verified branch head at last check: b30ba7c1b7553cfa5195011ba90617ea6cd1
 
 ## Verification
 
-- Latest verified CI for commit b30ba7c1b7553cfa5195011ba90617ea6cd15e86: [run 47084007723](https://github.com/tasnimamin38/forgemind/actions/runs/47084007723), conclusion success.
-- The job log confirms **32 unit tests passed** and the committed CPU smoke configuration loaded successfully.
+- Latest verified code CI for commit b30ba7c1b7553cfa5195011ba90617ea6cd15e86: run 47084007723 succeeded.
+- The job log confirms 32 unit tests passed and the committed CPU smoke configuration loaded successfully.
 - This is CPU test evidence only; it is not a real-corpus training run or GPU benchmark.
 
 ## Current runtime status
 
 - Kaggle was opened through the owner's existing Chrome Remote Debugging connection.
-- The ForgeMind Kaggle notebook currently shows None as selected; GPU T4 x2 and TPU v5e-8 are disabled in the Settings menu.
-- No accelerator has been allocated and no training has started. The cause of the disabled GPU options is not verified.
-- No Kaggle connector tool is exposed in the current connected tool set; the browser route is being used instead.
+- The Kaggle account settings page shows phone verification is not complete.
+- The account quota panel shows Kaggle GPU 00:00 / 30 hrs and TPU 00:00 / 20 hrs.
+- The ForgeMind notebook currently shows None selected; GPU T4 x2 and TPU v5e-8 are disabled. No accelerator is allocated.
+- The unverified account status is a likely blocker, but the UI does not explicitly state that it is the sole cause. The owner must complete phone verification in Kaggle's own UI; do not handle phone numbers or verification codes.
+- No Kaggle connector tool is exposed in the current connected tool set; Chrome Remote Debugging is being used.
 - Google Colab remains a possible free fallback, but free GPU access is dynamic and not guaranteed.
 
 ## Still in progress / not complete
