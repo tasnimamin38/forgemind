@@ -9,7 +9,7 @@ description = "ForgeMind Native decoder-only language model"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 authors = [{ name = "ForgeMind Contributors" }]
-dependencies = []
+dependencies = ["PyYAML>=6.0,<7"]
 
 [project.optional-dependencies]
 train = ["torch>=2.5,<3"]
