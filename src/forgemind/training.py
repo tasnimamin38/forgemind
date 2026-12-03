@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-import json
 import os
 from pathlib import Path
 import random
@@ -126,7 +125,8 @@ def _atomic_checkpoint(path: Path, payload: dict) -> None:
 
 def load_checkpoint(path: str | Path, model: NativeTransformer, optimizer: torch.optim.Optimizer,
                     scheduler: torch.optim.lr_scheduler.LRScheduler | None = None,
-                    map_location: str | torch.device = "cpu") -> tuple[int, int]:
+                    map_location: str | torch.device = "cpu",
+                    scaler: torch.amp.GradScaler | None = None) -> tuple[int, int]:
     """Restore model/optimizer/scheduler and RNG state; return (step, tokens_seen)."""
     payload = torch.load(Path(path), map_location=map_location, weights_only=False)
     if payload.get("format_version") != 1:
@@ -135,6 +135,8 @@ def load_checkpoint(path: str | Path, model: NativeTransformer, optimizer: torch
     optimizer.load_state_dict(payload["optimizer"])
     if scheduler is not None and payload.get("scheduler") is not None:
         scheduler.load_state_dict(payload["scheduler"])
+    if scaler is not None and payload.get("scaler") is not None:
+        scaler.load_state_dict(payload["scaler"])
     random.setstate(payload["rng"]["python"])
     torch.set_rng_state(payload["rng"]["torch_cpu"])
     if torch.cuda.is_available() and payload["rng"].get("torch_cuda"):
@@ -164,11 +166,12 @@ def train(model: NativeTransformer, train_batches: Iterable[Tensor],
         return 0.5 * (1.0 + torch.cos(torch.tensor(progress * torch.pi)).item())
 
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+    scaler = torch.amp.GradScaler("cuda", enabled=autocast_dtype == torch.float16)
     start_step = 0
     tokens_seen = 0
     if resume_from is not None:
         start_step, tokens_seen = load_checkpoint(
-            resume_from, model, optimizer, scheduler, map_location=device
+            resume_from, model, optimizer, scheduler, map_location=device, scaler=scaler
         )
         if start_step > config.max_steps:
             raise ValueError("checkpoint step exceeds configured max_steps")
@@ -185,13 +188,17 @@ def train(model: NativeTransformer, train_batches: Iterable[Tensor],
         for _ in range(config.gradient_accumulation_steps):
             batch, train_iterator = _next_batch(train_iterator, train_batches)
             loss = _loss_for_batch(model, batch, device, autocast_dtype)
-            (loss / config.gradient_accumulation_steps).backward()
+            scaler.scale(loss / config.gradient_accumulation_steps).backward()
             accumulated_loss += float(loss.detach().item())
             batch_tokens += batch.shape[0] * (batch.shape[1] - 1)
 
+        scaler.unscale_(optimizer)
         nn.utils.clip_grad_norm_(model.parameters(), config.gradient_clip_norm)
-        optimizer.step()
-        scheduler.step()
+        previous_scale = scaler.get_scale()
+        scaler.step(optimizer)
+        scaler.update()
+        if scaler.get_scale() >= previous_scale:
+            scheduler.step()
         tokens_seen += batch_tokens
         train_loss = accumulated_loss / config.gradient_accumulation_steps
 
@@ -215,6 +222,8 @@ def train(model: NativeTransformer, train_batches: Iterable[Tensor],
                 "model": model.state_dict(),
                 "optimizer": optimizer.state_dict(),
                 "scheduler": scheduler.state_dict(),
+                "scaler": scaler.state_dict(),
+                "model_config": asdict(model.config),
                 "config": asdict(config),
                 "dataset_checksum": dataset_checksum,
                 "git_sha": git_sha,
