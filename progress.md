@@ -16,11 +16,15 @@ Branch: feat/cloud-only-foundation
 - Dataset source research and acquisition policy: docs/data/corpus-plan-v0.1.md.
 - Binding Free-Only compute policy and clearly labelled training-time planning estimates: docs/compute/free-only-training-plan-v0.1.md.
 - CPU CI installs CPU PyTorch and test dependencies; no production data or model weights are downloaded.
+- Native next-token training engine: AdamW, constant/cosine schedule, gradient accumulation, clipping, validation loss, token accounting, and explicit device/precision checks.
+- Atomic resumable checkpoints include model/optimizer/scheduler/GradScaler state, RNG state, model/training config, dataset checksum, and Git SHA.
+- CPU trainer integration tests cover optimization, validation, checkpoint restore, and fail-closed CUDA selection.
+- Training contract and limitations documented in docs/architecture/native-training-v0.1.md.
 
 ## Verification
 
-- Latest verified code CI for commit b30ba7c1b7553cfa5195011ba90617ea6cd15e86: run 47084007723 succeeded.
-- The job log confirms 32 unit tests passed and the committed CPU smoke configuration loaded successfully.
+- Latest verified code CI for commit de6895599817496241b741e59e6f37b53b9a37e4: run 47089906895 succeeded.
+- The job log confirms 36 tests passed in 2.35 seconds and the committed CPU smoke configuration loaded successfully.
 - This is CPU test evidence only; it is not a real-corpus training run or GPU benchmark.
 
 ## Current runtime status
@@ -31,7 +35,9 @@ Branch: feat/cloud-only-foundation
 - The ForgeMind notebook currently shows None selected; GPU T4 x2 and TPU v5e-8 are disabled. No accelerator is allocated.
 - The unverified account status is a likely blocker, but the UI does not explicitly state that it is the sole cause. The owner must complete phone verification in Kaggle's own UI; do not handle phone numbers or verification codes.
 - No Kaggle connector tool is exposed in the current connected tool set; Chrome Remote Debugging is being used.
-- Google Colab remains a possible free fallback, but free GPU access is dynamic and not guaranteed.
+- Google Colab free T4 was selected and previously showed a connected runtime in the notebook UI; after the network interruption, the resumed notebook now shows T4 selected but the toolbar offers Connect, so an active runtime is not currently confirmed.
+- The CUDA/PyTorch smoke test did not execute successfully; no GPU profile or training throughput has been measured.
+- Continue with the existing Colab notebook and re-establish a free runtime only; never request paid Colab resources.
 
 ## Still in progress / not complete
 
