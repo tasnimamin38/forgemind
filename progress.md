@@ -35,10 +35,11 @@ Branch: feat/cloud-only-foundation
 - The ForgeMind notebook currently shows None selected; GPU T4 x2 and TPU v5e-8 are disabled. No accelerator is allocated.
 - The unverified account status is a likely blocker, but the UI does not explicitly state that it is the sole cause. The owner must complete phone verification in Kaggle's own UI; do not handle phone numbers or verification codes.
 - No Kaggle connector tool is exposed in the current connected tool set; Chrome Remote Debugging is being used.
-- After resuming the existing Colab notebook through the owner's Chrome, the UI explicitly showed an active Python 3 Google Compute Engine GPU backend with T4 selected, 12.67 GB system RAM and 15.0 GB GPU RAM.
-- Colab also reports zero compute units and warns that free offered resources are not guaranteed; this session is treated as free capacity only, with no upgrade or paid allocation selected.
-- The CUDA/PyTorch smoke test still has not executed; no GPU profile or training throughput has been measured.
-- The notebook cell created during the interrupted diagnostic attempt was malformed and was removed/replaced in the UI; do not run training until a clean diagnostic cell is confirmed and CUDA/PyTorch pass.
+- Existing Colab notebook UI currently reports an active Python 3 Google Compute Engine GPU backend, T4 selected, 12.67 GB system RAM and 15.0 GB GPU RAM.
+- Colab shows zero compute units; this is the paid compute-unit balance, not a debit from the free tier. The free runtime is nevertheless connected. No upgrade or paid allocation selected.
+- CUDA/PyTorch smoke test remains unverified: the notebook editor cell content is malformed and the browser interaction did not reliably replace it. Do not execute that cell or start training until a clean diagnostic cell can be entered and CUDA/PyTorch pass.
+- Kaggle account settings now visibly show both Phone verification = Verified and Identity verification completed. Kaggle account quota panel shows GPU 00:00 / 30 hrs and TPU 00:00 / 20 hrs; the notebook accelerator menu now offers GPU T4 x2 and says 30 hours remaining.
+- Kaggle notebook backend still reports `Permission 'kernels.get' was denied` after attempting to turn on T4 x2, so an active Kaggle kernel is not yet confirmed. No Kaggle compute has been consumed.
 
 ## Still in progress / not complete
 
