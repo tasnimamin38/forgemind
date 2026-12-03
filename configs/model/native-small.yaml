@@ -1,0 +1,11 @@
+# Provisional architecture preset; dimensions remain subject to measured hardware review.
+architecture: native_decoder
+vocab_size: 16000
+context_length: 512
+num_layers: 8
+hidden_size: 256
+num_heads: 8
+ffn_size: 768
+normalization: rmsnorm
+positional_encoding: learned
+tie_embeddings: true
