@@ -465,3 +465,29 @@
 7. Hybrid adapter streaming and cancellation semantics before any real provider adapter is implemented.
 
 **Execution order:** Tasks 1–6 form the Native correctness/training foundation. Task 7 depends on checkpoint compatibility. Task 8 depends on a stable checkpoint/inference path. Task 9 is isolated and may proceed after the package boundaries exist. Task 10 is the release gate. MoE, distillation, specialist fusion, and agentic orchestration are explicitly deferred beyond Core v0.1.
+
+
+---
+
+## Cloud-only execution amendment — 2026-12-03
+
+The owner explicitly prohibited all project work on the owner's laptop. This
+amendment supersedes any earlier instruction in this plan that could be read as
+requiring local laptop execution.
+
+- All source code, tests, configuration, and documentation are authored in
+  GitHub branches.
+- GitHub Actions is used only for bounded CPU-only CI and must not be treated as
+  the ForgeMind training hardware profile.
+- The environment-report utility refuses to run unless it detects a Colab or
+  Kaggle runtime. Never run it on the owner's laptop.
+- Actual accelerator profiling and training may happen only after a free
+  Colab/Kaggle runtime is visibly allocated. No paid compute is permitted
+  without separate explicit approval.
+- Colab/Kaggle runtime-local temporary files are permitted for ephemeral
+  execution/checkpoint staging; persistent code remains in GitHub and model
+  artifacts must be stored in an approved cloud destination, never in Git.
+- Task 1's code and CI sub-deliverables are implemented, but Task 1 remains
+  **in progress** until a real Colab/Kaggle runtime profile is captured and
+  reviewed. Do not infer GPU availability from a notebook accelerator selector.
+
