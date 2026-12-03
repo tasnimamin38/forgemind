@@ -71,3 +71,11 @@ def test_optional_hardware_fields_are_explicit_when_unavailable(monkeypatch):
     assert report["hardware"]["disk_free_bytes"] == "unavailable"
     assert report["hardware"]["accelerator"] == "unavailable"
     assert report["frameworks"] == {}
+
+def test_hardware_probe_declares_all_resource_fields():
+    from scripts.environment_report import _probe_optional_hardware
+
+    probe = _probe_optional_hardware()
+
+    assert "cpu_physical_count" in probe
+    assert "disk_free_bytes" in probe
