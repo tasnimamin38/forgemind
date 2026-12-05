@@ -26,24 +26,27 @@ Branch: feat/cloud-only-foundation
 - Latest verified code CI for commit de6895599817496241b741e59e6f37b53b9a37e4: run 47089906895 succeeded.
 - The job log confirms 36 tests passed in 2.35 seconds and the committed CPU smoke configuration loaded successfully.
 - This is CPU test evidence only; it is not a real-corpus training run or GPU benchmark.
+- On 2026-12-05, the owner ran a live Kaggle GPU diagnostic in notebook notebookbe9f71d70a. It reported Python 3.13.16, PyTorch 2.11.0+cu130, CUDA available, and two Tesla T4 devices. Each device independently completed a 1024x1024 CUDA matrix multiplication smoke test. This verifies CUDA visibility and basic computation on both GPUs, not model training throughput or multi-GPU training.
+- The Kaggle session was observed to start after the queue; accelerator menu had GPU T4 x2 selected. The runtime reports two GPU indicators. No training run has been started.
 
 ## Current runtime status
 
-- Kaggle was opened through the owner's existing Chrome Remote Debugging connection.
-- The Kaggle account settings page shows phone verification is not complete.
-- The account quota panel shows Kaggle GPU 00:00 / 30 hrs and TPU 00:00 / 20 hrs.
-- The ForgeMind notebook currently shows None selected; GPU T4 x2 and TPU v5e-8 are disabled. No accelerator is allocated.
-- The unverified account status is a likely blocker, but the UI does not explicitly state that it is the sole cause. The owner must complete phone verification in Kaggle's own UI; do not handle phone numbers or verification codes.
-- No Kaggle connector tool is exposed in the current connected tool set; Chrome Remote Debugging is being used.
-- Existing Colab notebook UI currently reports an active Python 3 Google Compute Engine GPU backend, T4 selected, 12.67 GB system RAM and 15.0 GB GPU RAM.
-- Colab shows zero compute units; this is the paid compute-unit balance, not a debit from the free tier. The free runtime is nevertheless connected. No upgrade or paid allocation selected.
-- CUDA/PyTorch smoke test remains unverified: the notebook editor cell content is malformed and the browser interaction did not reliably replace it. Do not execute that cell or start training until a clean diagnostic cell can be entered and CUDA/PyTorch pass.
-- Kaggle account settings now visibly show both Phone verification = Verified and Identity verification completed. Kaggle account quota panel shows GPU 00:00 / 30 hrs and TPU 00:00 / 20 hrs; the notebook accelerator menu now offers GPU T4 x2 and says 30 hours remaining.
-- Kaggle notebook backend still reports `Permission 'kernels.get' was denied` after attempting to turn on T4 x2, so an active Kaggle kernel is not yet confirmed. No Kaggle compute has been consumed.
+- Kaggle notebook: https://www.kaggle.com/code/tasnimamin/notebookbe9f71d70a/edit
+- Kaggle account username: tasnimamin.
+- GPU accelerator selection: GPU T4 x2.
+- Verified runtime: Python 3.13.16; PyTorch 2.11.0+cu130; CUDA=True; torch.cuda.device_count()=2.
+- Both devices report Tesla T4 and approximately 14.56 GiB visible VRAM each; both passed a CUDA matrix multiplication smoke test.
+- Kaggle session queue cleared and Draft Session started.
+- TPU v5e-8 remains a separate accelerator choice; no TPU session has been started or benchmarked.
+- Google Cloud Services add-on panel was visible in the notebook, but no Google Cloud API authentication, project configuration, billing status, or API invocation has been verified. Do not use chargeable Google Cloud services for this Free-only project.
+- Kaggle quota values were previously shown as GPU 30 hours and TPU 20 hours remaining; treat these as a UI observation, not a guaranteed reset schedule or promise of availability.
+- No production corpus has been downloaded. No model training has been started. No trained weights exist.
+- No paid compute or billing-enabled Google Cloud resource has been used.
 
 ## Still in progress / not complete
 
-- Actual cloud GPU hardware profile and measured tokens/second.
+- Actual Native model forward/backward benchmark, measured steps/second and tokens/second on each T4.
+- Multi-GPU training strategy and scaling benchmark; current trainer's device selection is single-device CUDA and does not yet implement DDP.
 - Package clean-install and dependency-lock/reproducibility checks.
 - Corpus acquisition adapters, source revision pinning, filtering, deduplication and bounded real corpus sample.
 - Tokenizer algorithm decision and tokenizer implementation; wait for English/Bengali corpus evidence.
